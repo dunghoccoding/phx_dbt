@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+
+  - name: dim_school
+    columns:
+      - name: school_key
+        data_tests: [unique, not_null]
+
+  - name: dim_classroom
+    columns:
+      - name: classroom_key
+        data_tests: [unique, not_null]
+
+  - name: dim_student
+    columns:
+      - name: student_key
+        data_tests: [unique, not_null]
+
+  - name: fct_daily_student_attendance
+    columns:
+      - name: daily_attendance_key
+        data_tests: [unique, not_null]
+      - name: student_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_student')
+                field: student_key
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: school_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_school')
+                field: school_key
+      - name: classroom_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_classroom')
+                field: classroom_key
+
+  - name: fct_attendance_anomalies
+    columns:
+      - name: anomaly_key
+        data_tests: [unique, not_null]
+      - name: anomaly_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - BUS_BOARDED_CLASS_ABSENT
+                  - GATE_CHECKIN_CLASS_ABSENT
+                  - UNEXCUSED_CLASS_ABSENCE
+                  - HOMEROOM_PRESENT_LESSON_ABSENT
+      - name: severity
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [CRITICAL, HIGH, MEDIUM]
+
+  - name: fct_lesson_attendance_summary
+    columns:
+      - name: lesson_summary_key
+        data_tests: [unique, not_null]
+      - name: classroom_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_classroom')
+                field: classroom_key
