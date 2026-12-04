@@ -1,0 +1,30 @@
+name: "dbt_k12"
+version: "1.0.0"
+config-version: 2
+
+profile: "dbt_k12"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_modules"
+
+seeds:
+  dbt_k12:
+    +schema : silver
+
+models:
+  dbt_k12:
+    quarantine:
+      +schema: quarantine
+      +materialized: table
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table

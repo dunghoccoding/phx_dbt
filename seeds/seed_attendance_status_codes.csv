@@ -1,0 +1,13 @@
+domain,status_code,status_label,is_present_like,is_absent_unexcused,is_absent_on_leave,is_active_rollcall
+homeroom,0,NOT_TAKEN,false,false,false,false
+homeroom,1,PRESENT,true,false,false,true
+homeroom,2,ABSENT_ON_LEAVE,false,false,true,true
+homeroom,3,ABSENT_UNEXCUSED,false,true,false,true
+homeroom,4,LATE,true,false,false,true
+homeroom,5,CANCELLED,false,false,false,false
+lesson,0,NOT_TAKEN,false,false,false,false
+lesson,1,PRESENT,true,false,false,true
+lesson,2,ABSENT_UNEXCUSED,false,true,false,true
+lesson,3,LATE_UNEXCUSED,true,false,false,true
+lesson,4,LATE_EXCUSED,true,false,false,true
+lesson,5,ABSENT_ON_LEAVE,false,false,true,true

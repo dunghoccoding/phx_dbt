@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_school
+    columns:
+      - name: school_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_classroom
+    columns:
+      - name: classroom_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_student_bridge
+    columns:
+      - name: student_key
+        data_tests:
+          - unique
+          - not_null
+      - name: student_id
+        data_tests:
+          - unique
+          - not_null
+      - name: student_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_student_daily_homeroom
+    columns:
+      - name: daily_homeroom_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_student_daily_leave
+    columns:
+      - name: daily_leave_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_lesson_sessions_valid
+    columns:
+      - name: lesson_student_key
+        data_tests:
+          - unique
+          - not_null

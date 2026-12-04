@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: bronze
+    schema: bronze
+    tables:
+      - name: public__school
+      - name: public__school_year
+      - name: public__school_term
+      - name: public__grade
+      - name: public__classroom
+      - name: public__users
+      - name: public__profile_student
+      - name: public__classroom_student
+      - name: public__student_affairs_on_leave
+      - name: public__student_affairs_on_leave_option
+      - name: bus__bus_attendance
+      - name: bus__bus_attendance_detail
+      - name: bus__bus_attendance_log
+      - name: attendance__student_checkin_gate
+      - name: attendance__student_checkin_gate_shift
+      - name: attendance__student_checkin_gate_type
+      - name: attendance__student_affairs_attendance_class
+      - name: attendance__student_affairs_attendance_class_detail
+      - name: attendance__student_affairs_attendance_class_log
+      - name: attendance__student_affairs_attendance_lesson
+      - name: attendance__student_affairs_attendance_lesson_detail
