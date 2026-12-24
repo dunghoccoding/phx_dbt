@@ -1,0 +1,20 @@
+# dbt build & runtime artifacts
+target/
+dbt_packages/
+dbt_modules/
+logs/
+
+# Local dbt telemetry ID
+.user.yml
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Editor & agent runtime caches
+.github/modernize/
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
